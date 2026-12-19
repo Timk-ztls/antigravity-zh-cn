@@ -1846,7 +1846,64 @@
     "Scroll to Bottom": "滚动到底部",
     "Pin conversation": "置顶对话",
     "Undo to this point": "撤销到此位置",
-    "Expand message": "展开消息"
+    "Expand message": "展开消息",
+    "+ Add secret": "+ 添加密钥",
+    "+ Add variable": "+ 添加变量",
+    "Accent color picker": "强调色选择器",
+    "Agent said": "智能体回复",
+    "Auth and Billing": "认证与计费",
+    "Available directly inside your environment. Code running in the environment can read these values.": "在运行环境中直接可见，环境中运行的代码可读取这些变量值。",
+    "Background": "背景色",
+    "Background color picker": "背景色选择器",
+    "Breadcrumb": "路径导航",
+    "Bug Report": "问题反馈",
+    "Code Preview": "代码预览",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires": "配置浏览器子智能体（通过 /browser 调用）的允许与禁止访问 URL。需要",
+    "Configure voice mode and speech dictation preferences.": "配置语音模式与语音听写偏好设置。",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "配置界面布局、对话输入、应用行为与默认工作区设置。",
+    "Control what the agent can access and run without asking for approval.": "控制智能体在无需询问确认的情况下可访问和执行的内容。",
+    "Controls whether the agent can run custom JavaScript to automate complex browser actions.": "控制智能体是否可以运行自定义 JavaScript 以自动执行复杂的浏览器操作。",
+    "Conversation turns": "对话轮次",
+    "Default Dark": "默认深色",
+    "Default Light": "默认浅色",
+    "Describe the bug you encountered...": "请描述你遇到的问题...",
+    "Dismiss conversation open elsewhere warning": "关闭“对话已在其他应用中打开”警告",
+    "Edits the conversation title": "编辑对话标题",
+    "Environment variables": "环境变量",
+    "example:": "示例：",
+    "example:\nnpm ci && npm run build": "示例：\nnpm ci && npm run build",
+    "Feature Request": "功能建议",
+    "Foreground": "前景色",
+    "Foreground color picker": "前景色选择器",
+    "General Feedback": "常规反馈",
+    "Hide name and email": "隐藏姓名和邮箱",
+    "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在欢迎语、设置和反馈界面隐藏你的姓名、邮箱和头像。",
+    "How loud Antigravity's voice is.": "Antigravity 语音播报的音量大小。",
+    "Load older messages": "加载更早的消息",
+    "Network secrets": "网络密钥",
+    "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "绝不会暴露在运行环境内部，仅由代理在向允许主机发起请求时注入。",
+    "No environment variables saved for this project yet.": "此项目尚未保存任何环境变量。",
+    "No network secrets saved for this project yet.": "此项目尚未保存任何网络密钥。",
+    "Not set": "未设置",
+    "Opens the New Conversation screen for this project": "打开此项目的新建对话界面",
+    "Preferences": "偏好设置",
+    "Preset": "预设",
+    "Project: CLI Project": "项目：CLI 项目",
+    "Scroll to Top": "滚动到顶部",
+    "Search Settings": "搜索设置",
+    "Settings search results": "设置搜索结果",
+    "Sign Out": "退出登录",
+    "Small holiday details through Jan 1": "至 1 月 1 日的节日小装饰",
+    "Strong": "强",
+    "The voice used in Voice mode. Powered by Gemini Live.": "语音模式使用的音色，由 Gemini Live 提供支持。",
+    "This conversation is also open in another app. Sending messages from both may cause conflicts.": "此对话同时在另一个应用中打开。两端同时发送消息可能会导致冲突。",
+    "to ask for content changes for legal reasons.": "以出于法律原因申请更改内容。",
+    "Untitled Conversation": "未命名对话",
+    "Voice mode": "语音模式",
+    "Whatever the voice-engine-addr flag serves you.": "使用 voice-engine-addr 参数所指向的服务地址。",
+    "Show Antigravity CLI per-session token & USD ranking (default Top 15) plus current session stats. Optional args: limit number or `recent`.": "显示 Antigravity CLI 各会话 Token 与美元估算排行（默认前 15）及当前会话统计。可选参数：数量上限或 recent。",
+    "Show daily Antigravity CLI token consumption and estimated USD cost. Optional args: number of active days (default 14) or `all`.": "显示 Antigravity CLI 每日 Token 消耗与美元估算费用。可选参数：活跃天数（默认 14）或 all。",
+    "Show per-model Antigravity CLI token usage, estimated API-equivalent USD cost, and share. Optional args: today, 7d, 30d, detail.": "显示 Antigravity CLI 按模型统计的 Token 用量、API 等效美元估算费用及占比。可选参数：today、7d、30d、detail。"
   },
   "systemProjectLabels": [
     "No Project",
@@ -2250,6 +2307,58 @@
     [
       "^Load older messages, showing (\\d+) of (\\d+)$",
       "加载更早的消息（已显示 $1 / $2 条）"
+    ],
+    [
+      "^\\(([\\d,]+) tokens\\) ([\\d.]+%)$",
+      "（$1 tokens，占 $2）"
+    ],
+    [
+      "^([\\d,]+) / ([\\d,]+) tokens \\(([\\d.]+%)\\)$",
+      "$1 / $2 tokens（占 $3）"
+    ],
+    [
+      "^(\\d+)/(\\d+) steps\\. Show plan$",
+      "$1/$2 步骤 · 查看计划"
+    ],
+    [
+      "^(\\d+)/(\\d+) steps\\. Hide plan$",
+      "$1/$2 步骤 · 收起计划"
+    ],
+    [
+      "^(\\d+)/(\\d+) steps$",
+      "$1/$2 步骤"
+    ],
+    [
+      "^Plugin:\\s*(.+)$",
+      "插件：$1"
+    ],
+    [
+      "^Project:\\s*(.+)$",
+      "项目：$1"
+    ],
+    [
+      "^Send feedback as (.+)$",
+      "以 $1 的身份发送反馈"
+    ],
+    [
+      "^Show (\\d+) breakdowns?$",
+      "展开 $1 项明细"
+    ],
+    [
+      "^Hide (\\d+) breakdowns?$",
+      "收起 $1 项明细"
+    ],
+    [
+      "^Turn (\\d+) of (\\d+)$",
+      "第 $1 / $2 轮"
+    ],
+    [
+      "^Receive product updates, tips, and promotions from (.+?) via email\\.$",
+      "通过电子邮件接收来自 $1 的产品更新、使用技巧和优惠信息。"
+    ],
+    [
+      "^When toggled on, (.+?) collects usage data to help Google enhance performance and features\\.$",
+      "开启后，$1 将收集使用数据，帮助 Google 改进性能与功能。"
     ]
   ]
 }

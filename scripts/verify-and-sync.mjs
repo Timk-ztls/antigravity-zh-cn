@@ -283,6 +283,17 @@ const smokeCases = [
   ['Refresh plan and quota', '刷新方案与配额'],
   ['Search settings', '搜索设置'],
   ['Load older messages, showing 50 of 313', '加载更早的消息（已显示 50 / 313 条）'],
+  ['(1,535 tokens) 7.7%', '（1,535 tokens，占 7.7%）'],
+  ['5,109 / 20,000 tokens (25.5%)', '5,109 / 20,000 tokens（占 25.5%）'],
+  ['6/6 steps. Show plan', '6/6 步骤 · 查看计划'],
+  ['6/6 steps', '6/6 步骤'],
+  ['Plugin: agy-powerline', '插件：agy-powerline'],
+  ['Project: CLI Project', '项目：CLI 项目'],
+  ['Send feedback as user@example.com', '以 user@example.com 的身份发送反馈'],
+  ['Show 13 breakdowns', '展开 13 项明细'],
+  ['Turn 3 of 7', '第 3 / 7 轮'],
+  ['When toggled on, Antigravity CLI collects usage data to help Google enhance performance and features.', '开启后，Antigravity CLI 将收集使用数据，帮助 Google 改进性能与功能。'],
+  ['Receive product updates, tips, and promotions from Google Antigravity CLI via email.', '通过电子邮件接收来自 Google Antigravity CLI 的产品更新、使用技巧和优惠信息。'],
 ];
 
 for (const [input, expected] of smokeCases) {
