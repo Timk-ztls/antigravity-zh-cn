@@ -1903,7 +1903,10 @@
     "Whatever the voice-engine-addr flag serves you.": "使用 voice-engine-addr 参数所指向的服务地址。",
     "Show Antigravity CLI per-session token & USD ranking (default Top 15) plus current session stats. Optional args: limit number or `recent`.": "显示 Antigravity CLI 各会话 Token 与美元估算排行（默认前 15）及当前会话统计。可选参数：数量上限或 recent。",
     "Show daily Antigravity CLI token consumption and estimated USD cost. Optional args: number of active days (default 14) or `all`.": "显示 Antigravity CLI 每日 Token 消耗与美元估算费用。可选参数：活跃天数（默认 14）或 all。",
-    "Show per-model Antigravity CLI token usage, estimated API-equivalent USD cost, and share. Optional args: today, 7d, 30d, detail.": "显示 Antigravity CLI 按模型统计的 Token 用量、API 等效美元估算费用及占比。可选参数：today、7d、30d、detail。"
+    "Show per-model Antigravity CLI token usage, estimated API-equivalent USD cost, and share. Optional args: today, 7d, 30d, detail.": "显示 Antigravity CLI 按模型统计的 Token 用量、API 等效美元估算费用及占比。可选参数：today、7d、30d、detail。",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "为本地和远程环境配置远程控制、网络密钥、环境变量与运行时设置。",
+    "No global environment variables saved yet.": "尚未保存任何全局环境变量。",
+    "No global network secrets saved yet.": "尚未保存任何全局网络密钥。"
   },
   "systemProjectLabels": [
     "No Project",

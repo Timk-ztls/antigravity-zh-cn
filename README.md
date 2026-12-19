@@ -33,7 +33,7 @@
   - 过滤 Material / `.google-symbols` 图标字体连字，保护用户自定义项目名称（仅翻译 `systemProjectLabels` 中的系统占位名，含 `No Project`、`Not in Project`、`All Workspaces`、`CLI Project`）。
   - 支持多行换行与长达 800 字符的设置页及技能长描述，同时解锁原生 `<select>` / `<option>` 下拉菜单翻译。
   - 全程零 `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `eval` / `new Function` / `document.write`，兼容严格 Trusted Types 与 CSP 环境。
-- **高质量分离式词库**：内置精简兜底词典 + 外置 [`dict/zh-CN.json`](https://raw.githubusercontent.com/Timk-ztls/antigravity-zh-cn/main/dict/zh-CN.json)（**1902 条**精确 UI 词条 + **111 条**声明式正则规则 + **25 条**内置复杂逻辑正则规则，涵盖设置页、项目设置、插件扩展市场与官方/伙伴插件说明、自定义扩展 Token 明细、项目菜单、界面布局、快捷键、权限弹窗、型号配额、语音模式、节日装饰、运行环境位置、`@` 引用、`mcp:rea:*` MCP 提示词与常见 `/` 命令及内置技能说明等）。
+- **高质量分离式词库**：内置精简兜底词典 + 外置 [`dict/zh-CN.json`](https://raw.githubusercontent.com/Timk-ztls/antigravity-zh-cn/main/dict/zh-CN.json)（**1905 条**精确 UI 词条 + **111 条**声明式正则规则 + **25 条**内置复杂逻辑正则规则，涵盖设置页、项目设置、插件扩展市场与官方/伙伴插件说明、自定义扩展 Token 明细、项目菜单、界面布局、快捷键、权限弹窗、型号配额、语音模式、节日装饰、运行环境位置、`@` 引用、`mcp:rea:*` MCP 提示词与常见 `/` 命令及内置技能说明等）。
 - **实用菜单与快捷键**：
   1. `🌐 汉化状态：已开启/已关闭（点击切换）` — 基于 `WeakMap` 保存原文，关闭后无损恢复英文。
   2. `🔄 立即重新扫描并应用汉化` — 手动触发顶层与子框架补扫。
