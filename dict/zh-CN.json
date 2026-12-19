@@ -418,7 +418,7 @@
     "Insufficient AI Credits": "AI 额度不足",
     "Plan upgrade required": "需要升级订阅方案",
     "Pay As You Go": "按量付费",
-    "Orchestrator": "编排器 (Orchestrator)",
+    "Orchestrator": "编排器",
     "Orchestrator Model": "规划编排模型",
     "Executor Model": "执行模型",
     "Orchestrator Settings": "编排器设置",
@@ -1833,7 +1833,20 @@
     "Stop Voice Mode": "停止语音模式",
     "Exit Voice mode": "退出语音模式",
     "Exit Voice Mode": "退出语音模式",
-    "The next evolution of Gemini models for efficient, fast tasks.": "新一代 Gemini 模型，专为高效、快速任务打造。"
+    "The next evolution of Gemini models for efficient, fast tasks.": "新一代 Gemini 模型，专为高效、快速任务打造。",
+    "Model": "模型",
+    "Extra High": "超高",
+    "Refresh plan and quota": "刷新方案与配额",
+    "Search settings": "搜索设置",
+    "PREFERENCES": "偏好设置",
+    "Keyboard Shortcuts": "键盘快捷键",
+    "Send after the current tool call.": "在当前工具调用结束后立即发送。",
+    "For your hardest, long-horizon tasks": "面向最复杂的长周期任务",
+    "The precursor to Helium for speed and efficiency": "Helium 前代，兼顾速度与效率",
+    "Scroll to Bottom": "滚动到底部",
+    "Pin conversation": "置顶对话",
+    "Undo to this point": "撤销到此位置",
+    "Expand message": "展开消息"
   },
   "systemProjectLabels": [
     "No Project",
@@ -2233,6 +2246,10 @@
     [
       "^Show (\\d+) [Mm]ore$",
       "显示其余 $1 项"
+    ],
+    [
+      "^Load older messages, showing (\\d+) of (\\d+)$",
+      "加载更早的消息（已显示 $1 / $2 条）"
     ]
   ]
 }

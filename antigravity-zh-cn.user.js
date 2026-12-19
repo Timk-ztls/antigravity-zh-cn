@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Google Antigravity 网页版汉化包
 // @namespace    https://antigravity.google.com/
-// @version      1.3.0
-// @description  Google Antigravity 网页版 (含跨域主界面 iframe) 简体中文汉化，内置防误伤护栏（不翻译对话正文、代码块、终端与文件路径），支持词库热更新（不升脚本版本）、一键中英切换、Alt+Shift+C 跨框架未汉化词条采集与 GitHub 自动更新。
+// @version      1.3.1
+// @description  Google Antigravity 网页版 (含跨域主界面 iframe 与本地 --hub) 简体中文汉化，内置防误伤护栏（不翻译对话正文、代码块、终端与文件路径），支持增量扫描、浮层零闪烁直译、词库热更新（不升脚本版本）、一键中英切换、Alt+Shift+C 跨框架未汉化词条采集与 GitHub 自动更新。
 // @author       Timk-ztls
 // @license      MIT
 // @homepageURL  https://github.com/Timk-ztls/antigravity-zh-cn
@@ -13,6 +13,8 @@
 // @match        https://antigravity.google.com/*
 // @match        https://antigravity.google/*
 // @match        https://antigravity.static.usercontent.goog/web/*
+// @match        http://localhost:4400/*
+// @match        http://127.0.0.1:4400/*
 // @run-at       document-idle
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -129,6 +131,24 @@
     '.material-symbols-sharp'
   ].join(',');
 
+  // 仅用于剪枝的纯非 UI 文本容器（不含 INPUT/TEXTAREA/SELECT/OPTION，以保留属性与下拉项翻译）
+  const SKIP_SUBTREE_TAGS = new Set([
+    'SCRIPT',
+    'STYLE',
+    'NOSCRIPT',
+    'SVG',
+    'MATH',
+    'CANVAS',
+    'MAT-ICON',
+    'CODE',
+    'PRE',
+    'KBD',
+    'SAMP',
+    'VAR'
+  ]);
+  const FAST_SKIP_SELECTOR = PROTECTED_CONTAINER_SELECTOR + ',#agy-zh-toast';
+  const OVERLAY_SELECTOR = '[role="menu"],[role="dialog"],[role="listbox"],[role="tooltip"],[data-base-ui-portal]';
+
   // ==================== 内置精简兜底词典 ====================
   // 完整词库独立托管于 dict/zh-CN.json，日常补词条无需递增脚本 @version
   const CORE_FALLBACK_DICT = {
@@ -217,8 +237,14 @@
       'Low': '低',
       'Medium': '中',
       'High': '高',
+      'Extra High': '超高',
       'Default': '默认',
       'Minimal': '极简',
+      'Orchestrator': '编排器',
+      'Model': '模型',
+      'Search settings': '搜索设置',
+      'PREFERENCES': '偏好设置',
+      'Keyboard Shortcuts': '键盘快捷键',
       'Yes': '是',
       'No': '否'
     },
@@ -520,7 +546,8 @@
   const attrStore = new WeakMap();
 
   let isEnabled = GM_getValue(STORAGE_ENABLED_KEY, true);
-  let scanScheduled = false;
+  let rafId = 0;
+  const pendingRoots = new Set();
   let toastTimer = null;
   let menuIds = [];
 
@@ -689,20 +716,45 @@
       processTextNode(root);
       return;
     }
-    if (root.nodeType !== 1) return;
+    if (root.nodeType !== 1 && root.nodeType !== 11) return;
 
-    processElementAttrs(root);
-
-    const elemWalker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
-    let el;
-    while ((el = elemWalker.nextNode())) {
-      processElementAttrs(el);
+    if (root.nodeType === 1) {
+      if (root.id === 'agy-zh-toast' || SKIP_SUBTREE_TAGS.has(root.tagName)) return;
+      if (
+        (root.matches && root.matches(PROTECTED_CONTAINER_SELECTOR)) ||
+        (root.closest && root.closest(PROTECTED_CONTAINER_SELECTOR))
+      ) {
+        return;
+      }
+      processElementAttrs(root);
     }
 
-    const textWalker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let tn;
-    while ((tn = textWalker.nextNode())) {
-      processTextNode(tn);
+    const walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(n) {
+          if (n.nodeType === 1) {
+            if (n.id === 'agy-zh-toast' || SKIP_SUBTREE_TAGS.has(n.tagName)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (n.matches && n.matches(PROTECTED_CONTAINER_SELECTOR)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === 3) {
+        processTextNode(node);
+      } else {
+        processElementAttrs(node);
+      }
     }
   }
 
@@ -712,13 +764,47 @@
     }
   }
 
-  function scheduleScan() {
-    if (scanScheduled) return;
-    scanScheduled = true;
+  function isFastSkippedTarget(node) {
+    if (!node) return true;
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || el.id === 'agy-zh-toast' || SKIP_SUBTREE_TAGS.has(el.tagName)) return true;
+    if (el.closest && el.closest(FAST_SKIP_SELECTOR)) return true;
+    return false;
+  }
+
+  function isOverlayNode(node) {
+    if (!node || node.nodeType !== 1) return false;
+    if (node.matches && node.matches(OVERLAY_SELECTOR)) return true;
+    if (node.closest && node.closest(OVERLAY_SELECTOR)) return true;
+    if (node.querySelector && node.querySelector('[role="menu"],[role="dialog"]')) return true;
+    return false;
+  }
+
+  function hasPendingAncestor(node, rootsSet) {
+    let cur = node.parentNode;
+    while (cur) {
+      if (rootsSet.has(cur)) return true;
+      cur = cur.parentNode;
+    }
+    return false;
+  }
+
+  function scheduleFlush() {
+    if (rafId || !isEnabled) return;
     const raf = window.requestAnimationFrame || ((fn) => setTimeout(fn, 16));
-    raf(function () {
-      scanScheduled = false;
-      scanDocument();
+    rafId = raf(function () {
+      rafId = 0;
+      if (!isEnabled) {
+        pendingRoots.clear();
+        return;
+      }
+      const rootsSet = new Set(pendingRoots);
+      pendingRoots.clear();
+      rootsSet.forEach(function (r) {
+        if (!r || !r.isConnected) return;
+        if (hasPendingAncestor(r, rootsSet)) return;
+        walkSubtree(r);
+      });
     });
   }
 
@@ -1012,8 +1098,39 @@
     const target = document.documentElement || document.body;
     if (!target || typeof MutationObserver === 'undefined') return;
 
-    const observer = new MutationObserver(function () {
-      scheduleScan();
+    const observer = new MutationObserver(function (mutations) {
+      if (!isEnabled) return;
+      let dirty = false;
+      for (let i = 0; i < mutations.length; i++) {
+        const m = mutations[i];
+        if (m.type === 'childList') {
+          if (isFastSkippedTarget(m.target)) continue;
+          const added = m.addedNodes;
+          for (let j = 0; j < added.length; j++) {
+            const n = added[j];
+            if (isFastSkippedTarget(n)) continue;
+            if (isOverlayNode(n)) {
+              walkSubtree(n);
+            } else {
+              pendingRoots.add(n);
+              dirty = true;
+            }
+          }
+        } else if (m.type === 'characterData') {
+          if (isFastSkippedTarget(m.target)) continue;
+          if (m.target.parentElement && m.target.parentElement.closest && m.target.parentElement.closest(OVERLAY_SELECTOR)) {
+            processTextNode(m.target);
+          } else {
+            pendingRoots.add(m.target);
+            dirty = true;
+          }
+        } else if (m.type === 'attributes') {
+          if (m.target.nodeType === 1 && !isProtectedAttrElement(m.target)) {
+            processElementAttrs(m.target);
+          }
+        }
+      }
+      if (dirty) scheduleFlush();
     });
 
     observer.observe(target, {

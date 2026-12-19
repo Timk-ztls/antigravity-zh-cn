@@ -53,6 +53,8 @@ assert.deepEqual(
     'https://antigravity.google.com/*',
     'https://antigravity.google/*',
     'https://antigravity.static.usercontent.goog/web/*',
+    'http://localhost:4400/*',
+    'http://127.0.0.1:4400/*',
   ],
   `Unexpected @match entries: ${matchLines.join(', ')}`
 );
@@ -275,6 +277,12 @@ const smokeCases = [
   ['Hey there, what should we build today?', '你好，今天想做点什么？'],
   ['Created automation "nightly"', '已创建自动化任务 "nightly"'],
   ['Switch to This Computer (Remote)', '切换到本机（远程）'],
+  ['Orchestrator', '编排器'],
+  ['Model', '模型'],
+  ['Extra High', '超高'],
+  ['Refresh plan and quota', '刷新方案与配额'],
+  ['Search settings', '搜索设置'],
+  ['Load older messages, showing 50 of 313', '加载更早的消息（已显示 50 / 313 条）'],
 ];
 
 for (const [input, expected] of smokeCases) {
